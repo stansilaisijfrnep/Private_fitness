@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-28",
+  "dayKey": "legsB",
+  "name": "Legs + explosive knee block",
+  "gym": "other",
+  "type": "lift",
+  "week": 12,
+  "source": "coach",
+  "bodyweight": null,
+  "sleep": null,
+  "energy": null,
+  "duration": null,
+  "startedAt": "2026-11-28T19:45:00.000Z",
+  "savedAt": "2026-11-28T21:15:00.000Z",
+  "notes": "Technogym gym (not Fitness Park). Explosive block done, left knee good. Left hamstring normal. Split squat symmetric. Abduction set 3 and leg extension set 3 not reported.",
+  "exercises": [
+    {
+      "k": "legpress",
+      "n": "Leg press, Technogym Selection (stack)",
+      "note": "",
+      "sets": [
+        {
+          "load": 100,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 110,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 120,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "bss",
+      "n": "Bulgarian split squat, left first (kg per hand)",
+      "note": "Symmetric.",
+      "sets": [
+        {
+          "load": 6,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 6,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 6,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "legcurl",
+      "n": "Seated leg curl (stack)",
+      "note": "Left hamstring normal.",
+      "sets": [
+        {
+          "load": 25,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 30,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 35,
+          "reps": 10,
+          "rir": 0
+        },
+        {
+          "load": 30,
+          "reps": 11,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "legext",
+      "n": "Leg extension (stack)",
+      "note": "Set 1 fast.",
+      "sets": [
+        {
+          "load": 60,
+          "reps": 15,
+          "rir": null
+        },
+        {
+          "load": 60,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "hipabd",
+      "n": "Hip abduction (stack)",
+      "note": "Heavy stack here.",
+      "sets": [
+        {
+          "load": 55,
+          "reps": 9,
+          "rir": null
+        },
+        {
+          "load": 45,
+          "reps": 9,
+          "rir": null
+        }
+      ]
+    }
+  ]
+}
