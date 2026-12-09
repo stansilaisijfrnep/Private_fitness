@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-04",
+  "dayKey": "pull",
+  "name": "Pull",
+  "gym": "fitnesspark",
+  "type": "lift",
+  "week": 13,
+  "source": "coach",
+  "bodyweight": null,
+  "sleep": null,
+  "energy": null,
+  "duration": null,
+  "startedAt": "2026-12-04T18:00:00.000Z",
+  "savedAt": "2026-12-04T19:30:00.000Z",
+  "notes": "Gym assumed Fitness Park. Close-grip pulldown replaced the cable row. Cable curls not reported.",
+  "exercises": [
+    {
+      "k": "pullup",
+      "n": "Pull-up, wide grip (added kg)",
+      "note": "",
+      "sets": [
+        {
+          "load": 15,
+          "reps": 5,
+          "rir": null
+        },
+        {
+          "load": 15,
+          "reps": 6,
+          "rir": null
+        },
+        {
+          "load": 10,
+          "reps": 8,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "csrow",
+      "n": "Plate-loaded seated row (kg per side)",
+      "note": "All sets at 40.",
+      "sets": [
+        {
+          "load": 40,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 40,
+          "reps": 11,
+          "rir": null
+        },
+        {
+          "load": 40,
+          "reps": 9,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "sapd",
+      "n": "Cable Skifahrer (light station)",
+      "note": "",
+      "sets": [
+        {
+          "load": 40,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 40,
+          "reps": 11,
+          "rir": null
+        },
+        {
+          "load": 45,
+          "reps": 9,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "latpd",
+      "n": "Close-grip lat pulldown, V-handle (stack)",
+      "note": "Instead of the cable row.",
+      "sets": [
+        {
+          "load": 50,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 40,
+          "reps": 11,
+          "rir": null
+        },
+        {
+          "load": 35,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    }
+  ]
+}
