@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-09",
+  "dayKey": "push",
+  "name": "Push",
+  "gym": "fitnesspark",
+  "type": "lift",
+  "week": 13,
+  "source": "coach",
+  "bodyweight": null,
+  "sleep": null,
+  "energy": null,
+  "duration": null,
+  "startedAt": "2026-12-09T15:00:00.000Z",
+  "savedAt": "2026-12-09T17:00:00.000Z",
+  "notes": "Gym assumed Fitness Park. Shoulder press best 70 x 10. Cable flys replaced the flat press and pec deck.",
+  "exercises": [
+    {
+      "k": "dips",
+      "n": "Dips (bodyweight)",
+      "note": "",
+      "sets": [
+        {
+          "load": 0,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 0,
+          "reps": 6,
+          "rir": null
+        },
+        {
+          "load": 0,
+          "reps": 8,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "ohp",
+      "n": "Seated shoulder press machine (TOTAL stack)",
+      "note": "Best 70 x 10.",
+      "sets": [
+        {
+          "load": 70,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 70,
+          "reps": 7,
+          "rir": null
+        },
+        {
+          "load": 70,
+          "reps": 6,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "k": "incdb",
+      "n": "Incline dumbbell press, 30\u00b0 (kg per hand)",
+      "note": "",
+      "sets": [
+        {
+          "load": 22,
+          "reps": 9,
+          "rir": null
+        },
+        {
+          "load": 22,
+          "reps": 8,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "cablefly",
+      "n": "Cable fly, high to low (kg per side)",
+      "note": "",
+      "sets": [
+        {
+          "load": 10,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 10,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 10,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "cablefly",
+      "n": "Cable fly, low to high (kg per side)",
+      "note": "",
+      "sets": [
+        {
+          "load": 7.5,
+          "reps": 9,
+          "rir": null
+        },
+        {
+          "load": 5,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "dblat",
+      "n": "Seated dumbbell lateral raise (kg per hand)",
+      "note": "",
+      "sets": [
+        {
+          "load": 8,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 8,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 8,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "pushdown",
+      "n": "Rope triceps pushdown (stack)",
+      "note": "",
+      "sets": [
+        {
+          "load": 20,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 20,
+          "reps": 8,
+          "rir": null
+        },
+        {
+          "load": 15,
+          "reps": 12,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "k": "totalab",
+      "n": "Technogym Total Abdominal (stack)",
+      "note": "",
+      "sets": [
+        {
+          "load": 80,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": 80,
+          "reps": 15,
+          "rir": null
+        },
+        {
+          "load": 85,
+          "reps": 12,
+          "rir": null
+        }
+      ]
+    }
+  ]
+}
