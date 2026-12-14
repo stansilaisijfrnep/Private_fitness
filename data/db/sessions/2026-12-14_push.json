@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-14",
+  "dayKey": "push",
+  "name": "Push",
+  "gym": "fitnesspark",
+  "type": "lift",
+  "week": 14,
+  "source": "coach",
+  "bodyweight": null,
+  "sleep": null,
+  "energy": null,
+  "duration": null,
+  "startedAt": "2026-12-14T12:00:00.000Z",
+  "savedAt": "2026-12-14T13:30:00.000Z",
+  "notes": "Gym assumed Fitness Park. Incline 24 kg new working load. Cable flys and laterals done without numbers. Pec deck load not given.",
+  "exercises": [
+    {
+      "k": "dips",
+      "n": "Dips (bodyweight)",
+      "note": "",
+      "sets": [
+        {
+          "load": 0,
+          "reps": 9,
+          "rir": null
+        },
+        {
+          "load": 0,
+          "reps": 5,
+          "rir": null
+        },
+        {
+          "load": 0,
+          "reps": 5,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "ohp",
+      "n": "Seated shoulder press machine (TOTAL stack)",
+      "note": "",
+      "sets": [
+        {
+          "load": 70,
+          "reps": 8,
+          "rir": null
+        },
+        {
+          "load": 70,
+          "reps": 7,
+          "rir": null
+        },
+        {
+          "load": 70,
+          "reps": 6,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "k": "incdb",
+      "n": "Incline dumbbell press, 30\u00b0 (kg per hand)",
+      "note": "New working load.",
+      "sets": [
+        {
+          "load": 24,
+          "reps": 8,
+          "rir": null
+        },
+        {
+          "load": 24,
+          "reps": 8,
+          "rir": null
+        },
+        {
+          "load": 24,
+          "reps": 7,
+          "rir": null
+        }
+      ]
+    },
+    {
+      "k": "pushdown",
+      "n": "Triceps pushdown, straight bar (stack)",
+      "note": "",
+      "sets": [
+        {
+          "load": 17.5,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 22.5,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": 22.5,
+          "reps": 8,
+          "rir": 0
+        }
+      ]
+    },
+    {
+      "k": "pecdeck",
+      "n": "Pec deck, other machine (stack)",
+      "note": "Load not given.",
+      "sets": [
+        {
+          "load": null,
+          "reps": 12,
+          "rir": null
+        },
+        {
+          "load": null,
+          "reps": 10,
+          "rir": null
+        },
+        {
+          "load": null,
+          "reps": 8,
+          "rir": 0
+        }
+      ]
+    }
+  ]
+}
