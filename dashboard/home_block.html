@@ -1,0 +1,228 @@
+<title>Home Block</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky day tabs on top, one column of exercise cards (drawing left, text right). Light only, by the athlete's choice. */
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --fg:#1c1c1e; --muted:#6c6c70; --line:#d8d8de;
+  --accent:#007aff; --accent-ink:#ffffff; --field:#f2f2f7; --ok:#248a3d; --equip:#8e8e93;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-block:16px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:9px 4px;background:var(--card);color:var(--fg);cursor:pointer;min-width:0}
+.tabs button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs button[aria-selected="true"] small{color:var(--accent-ink);opacity:.85}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.head h2{font-size:20px;margin:0}
+.head span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:10px}
+.ex{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:112px 1fr auto;gap:12px;align-items:center}
+.ex svg{width:112px;height:84px;background:var(--field);border-radius:10px;display:block}
+.ex .txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ex .n{font-weight:600;font-size:16px}
+.ex .n i{font-style:normal;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums;margin-right:6px}
+.ex .sr{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.ex .cue{color:var(--muted);font-size:13px}
+.ex input{width:24px;height:24px;accent-color:var(--ok)}
+.ex.done{opacity:.55}
+@media (max-width:440px){.ex{grid-template-columns:104px 1fr auto;gap:10px}.ex svg{width:104px;height:78px}}
+.note{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.note h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.note ol,.note ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.reset{align-self:flex-start;font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--card);color:var(--accent);cursor:pointer}
+svg .b{stroke:var(--fg);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg .hd{fill:var(--fg)}
+svg .e{stroke:var(--equip);stroke-width:3;stroke-linecap:round;fill:none}
+svg .ef{fill:var(--equip)}
+svg .g{stroke:var(--line);stroke-width:1.5}
+svg .ar{stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#007aff"/></marker>
+</defs></svg>
+
+<div class="wrap">
+  <div>
+    <h1>Home Block</h1>
+    <p class="sub">4 days a week, about 60 minutes. Start every session with 5 minutes on the bike.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="head"><h2 id="day-title"></h2><span id="day-meta"></span></div>
+  <div class="list" id="list"></div>
+  <button class="reset" id="reset" type="button">Clear ticks for this day</button>
+  <div class="note">
+    <h3>When it gets easy</h3>
+    <ol>
+      <li>Reach the top of the rep range on every set.</li>
+      <li>Then lower for 3 seconds and pause 1 second at the bottom.</li>
+      <li>Then 1½ reps: all the way down, halfway up, back down, all the way up.</li>
+      <li>Then make the last set rest-pause: to failure, rest 15 seconds, go again.</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>Rules</h3>
+    <ul>
+      <li>Stop most sets 1–2 reps before failure. Take the last set to failure.</li>
+      <li>Single-leg work: left leg first, right does the same number.</li>
+      <li>Jumps: land softly and hold the landing. Knee pain means stop all jumps for the day.</li>
+      <li>No extra weight on the doorway bar. Check the dumbbell collars before every set.</li>
+      <li>Saturday, optional: 30–40 minutes of easy cycling.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const P = {
+  pullup:{h:[60,24],l:[[60,30,60,56],[60,32,46,26,42,12],[60,32,74,26,78,12],[60,56,55,76],[60,56,65,76]],e:[['bar',28,12,92]],a:[[100,48,100,26]]},
+  chinup:{h:[60,24],l:[[60,30,60,56],[60,32,50,26,52,12],[60,32,70,26,68,12],[60,56,55,76],[60,56,65,76]],e:[['bar',28,12,92]],a:[[100,48,100,26]]},
+  pushdef:{h:[30,56],l:[[96,56,38,62],[38,62,38,74]],e:[['bench',84,58,32],['db',38,77]],a:[[62,40,62,54]]},
+  incpress:{h:[76,34],l:[[42,66,68,42],[42,66,26,62,22,80],[68,42,66,22]],e:[['inc',40,72,76,36],['seat',22,72,40],['db',66,19]],a:[[90,32,90,14]]},
+  row1:{h:[32,42],l:[[70,45,40,45],[42,45,40,60],[70,45,70,60,84,60],[70,45,92,80],[47,45,54,58]],e:[['bench',28,62,60],['db',54,61]],a:[[104,60,104,44]]},
+  seatpress:{h:[62,24],l:[[62,30,62,58],[62,58,44,58,44,80],[62,32,54,30,54,14]],e:[['seat',40,60,70],['inc',70,60,70,26],['db',54,11]],a:[[88,30,88,12]]},
+  latraise:{h:[60,18],l:[[60,24,60,52],[60,52,53,80],[60,52,67,80],[60,28,88,28],[60,28,54,48]],e:[['kb',93,31]],a:[[104,54,104,38]]},
+  roller:{h:[32,60],l:[[86,78,70,58,40,64],[86,78,102,78],[40,64,23,74]],e:[['wheel',20,75]],a:[[40,86,12,86]]},
+  situp:{h:[44,30],l:[[58,60,46,38],[58,60,76,50,90,58],[46,40,54,46]],e:[['inc',30,72,92,52]],a:[[28,52,34,34]]},
+  balance:{h:[60,14],l:[[60,20,60,46],[60,46,60,73],[60,46,71,56,67,67],[40,30,60,24,80,30]],e:[['board',60,76]],a:[]},
+  tib:{h:[36,20],l:[[36,26,38,52],[38,52,56,80],[56,80,65,73]],e:[['wall',30]],a:[[76,80,76,66]]},
+  hop:{h:[60,14],l:[[60,20,60,46],[60,46,56,58,57,70],[60,46,64,58,63,70],[60,24,50,38],[60,24,70,38]],e:[],a:[[88,64,88,38]]},
+  hop1:{h:[60,14],l:[[60,20,60,46],[60,46,58,58,59,72],[60,46,70,54,66,64],[60,24,50,38],[60,24,70,38]],e:[],a:[[88,64,88,38]]},
+  goblet:{h:[58,28],l:[[60,80,48,62,68,58,60,36],[60,38,52,48,50,42]],e:[['kb',49,47]],a:[[92,40,92,62]]},
+  split:{h:[60,20],l:[[40,80,45,60,62,52],[62,52,76,72,94,58],[62,52,60,26],[60,28,57,50]],e:[['bench',86,60,30],['db',57,54]],a:[[24,42,24,62]]},
+  slrdl:{h:[31,42],l:[[60,80,62,50],[62,50,38,44],[62,50,94,42],[40,44,41,64]],e:[['kb',41,70]],a:[[18,54,18,70]]},
+  bridge:{h:[22,74],l:[[28,76,56,58,72,48,86,58],[56,58,62,30]],e:[['bench',80,60,34]],a:[[46,80,46,64]]},
+  copen:{h:[26,52],l:[[30,78,32,60],[32,60,58,56,90,52],[58,56,84,70]],e:[['bench',78,54,34]],a:[]},
+  legraise:{h:[30,55],l:[[36,58,66,58],[66,58,76,26],[38,58,30,64]],e:[['bench',22,61,78]],a:[[98,52,90,30]]},
+  csrow:{h:[73,31],l:[[46,60,66,38],[46,60,30,70,22,80],[66,40,72,60]],e:[['inc',34,74,70,36],['db',72,63]],a:[[92,66,92,48]]},
+  flatpress:{h:[30,54],l:[[38,58,66,58],[66,58,82,60,86,80],[40,58,40,32]],e:[['bench',22,61,78],['db',40,29]],a:[[58,46,58,28]]},
+  pike:{h:[37,66],l:[[94,56,66,24,42,58],[42,58,36,78]],e:[['bench',84,58,32]],a:[[20,54,20,70]]},
+  pullover:{h:[32,54],l:[[38,58,66,58],[66,58,82,60,86,80],[40,58,20,46]],e:[['bench',26,61,74],['db',16,44]],a:[[12,34,34,26]]},
+  facepull:{h:[66,20],l:[[66,26,66,52],[66,52,60,80],[66,52,72,80],[66,30,50,28]],e:[['band',14,30,50,28]],a:[[26,44,46,44]]},
+  curl:{h:[60,16],l:[[60,22,60,50],[60,50,55,80],[60,50,65,80],[60,26,60,40,48,30]],e:[['db',46,28]],a:[[36,48,36,32]]},
+  pushup:{h:[32,62],l:[[100,78,40,66],[40,66,40,78]],e:[],a:[[66,48,66,62]]},
+  kneeraise:{h:[60,26],l:[[60,31,60,12],[60,31,60,54],[60,54,76,52,74,68]],e:[['bar',36,12,84]],a:[[94,68,94,50]]},
+  swing:{h:[57,20],l:[[60,80,56,64,62,50,58,28],[58,30,84,30]],e:[['kb',89,33]],a:[[102,60,104,42]]},
+  stepup:{h:[55,11],l:[[55,17,55,42],[55,42,68,46,68,60],[55,42,49,62,47,80],[55,21,52,42]],e:[['bench',60,62,44],['db',52,46]],a:[[28,52,28,32]]},
+  rdl:{h:[35,40],l:[[60,80,60,64,68,50,42,42],[43,43,45,62]],e:[['db',45,65]],a:[[24,54,24,70]]},
+  latlunge:{h:[52,20],l:[[36,80,38,62,54,54],[54,54,90,80],[54,54,52,28],[52,32,46,42,50,40]],e:[['kb',50,46]],a:[[84,40,68,40]]},
+  legcurl:{h:[20,73],l:[[26,76,56,64,72,54,84,76]],e:[],a:[[108,84,90,84]]},
+  sideplank:{h:[26,54],l:[[30,78,32,62],[32,62,60,66,96,78],[34,62,54,60]],e:[],a:[]},
+};
+const EQ = {
+  bench:(x,y,w)=>`<rect class="ef" x="${x}" y="${y}" width="${w}" height="4" rx="2"/><path class="e" d="M${x+4} ${y+4}V80M${x+w-4} ${y+4}V80"/>`,
+  inc:(a,b,c,d)=>`<path class="e" stroke-width="4" d="M${a} ${b}L${c} ${d}"/>`,
+  seat:(a,y,b)=>`<path class="e" stroke-width="4" d="M${a} ${y}H${b}"/><path class="e" d="M${(a+b)/2} ${y}V80"/>`,
+  db:(x,y)=>`<path class="e" d="M${x-6} ${y}H${x+6}"/><rect class="ef" x="${x-9}" y="${y-4}" width="4" height="8" rx="1"/><rect class="ef" x="${x+5}" y="${y-4}" width="4" height="8" rx="1"/>`,
+  kb:(x,y)=>`<circle class="ef" cx="${x}" cy="${y}" r="5"/><path class="e" stroke-width="2" d="M${x-3} ${y-4}q3 -7 6 0"/>`,
+  bar:(a,y,b)=>`<path class="e" stroke-width="4" d="M${a} ${y}H${b}"/>`,
+  wheel:(x,y)=>`<circle class="e" cx="${x}" cy="${y}" r="5"/>`,
+  board:(x,y)=>`<path class="e" stroke-width="4" d="M${x-13} ${y}H${x+13}"/><circle class="ef" cx="${x}" cy="${y+2.5}" r="2.5"/>`,
+  wall:(x)=>`<path class="e" stroke-width="4" d="M${x} 6V80"/>`,
+  band:(a,b,c,d)=>`<path class="e" stroke-width="2" stroke-dasharray="3 3" d="M${a} ${b}L${c} ${d}"/><circle class="ef" cx="${a}" cy="${b}" r="2.5"/>`,
+};
+function draw(key, label){
+  const p = P[key]; if(!p) return "";
+  const poly = a => { let d=`M${a[0]} ${a[1]}`; for(let i=2;i<a.length;i+=2) d+=`L${a[i]} ${a[i+1]}`; return d; };
+  return `<svg viewBox="0 0 120 90" role="img" aria-label="${label}">`
+    + `<path class="g" d="M6 81H114"/>`
+    + p.e.map(([t,...r])=>EQ[t](...r)).join("")
+    + p.l.map(a=>`<path class="b" d="${poly(a)}"/>`).join("")
+    + `<circle class="hd" cx="${p.h[0]}" cy="${p.h[1]}" r="6"/>`
+    + p.a.map(a=>`<path class="ar" marker-end="url(#ah)" d="${poly(a)}"/>`).join("")
+    + `</svg>`;
+}
+
+const DAYS = [
+  {id:"upper-a", tab:"Upper A", when:"Mon", title:"Upper A: push", ex:[
+    ["pullup","Pull-up, wide grip","4 × max","3 seconds down. Stop 1 rep before failure."],
+    ["pushdef","Deep push-up","4 × max","Hands on the dumbbell handles, feet on the bench. Chest below the hands."],
+    ["incpress","Incline dumbbell press, 30°","3 × 10–15","3 seconds down, pause at the chest."],
+    ["row1","One-arm row","4 × 10–15 per side","20 kg kettlebell or one heavy dumbbell. Hold 1 second at the top."],
+    ["seatpress","Seated dumbbell shoulder press","3 × 10–15","Back against the bench, no arching."],
+    ["latraise","One-arm lateral raise","3 × 12–15 per side","Kettlebell at 8 kg. Up to shoulder height, 2 seconds down."],
+    ["roller","Ab roller from the knees","3 × 8–12","Hips and back in one line. Roll only as far as you control."],
+    ["situp","Decline sit-up on the bench","2 × 15–20","Feet under the rollers, curl up slowly."],
+  ]},
+  {id:"lower-a", tab:"Lower A", when:"Tue", title:"Lower A: explosive and knee", ex:[
+    ["balance","Wobble board, one leg","2 × 30 s per leg","Left first. Knee slightly bent, pointing over the foot."],
+    ["tib","Tibialis raise at the wall","2 × 20","Back on the wall, heels down, pull the toes up."],
+    ["hop","Pogo hops","3 × 10","Stiff ankles, short ground contact."],
+    ["hop1","Single-leg hop","2 × 5 per leg","Left first. Land softly and hold 2 seconds."],
+    ["hop","Squat jump","4 × 3","Jump, land softly, hold the landing. Full rest between sets."],
+    ["goblet","Goblet squat","4 × 12–15","20 kg kettlebell at the chest. 3 seconds down."],
+    ["split","Bulgarian split squat","3 × 10–12 per leg","Both dumbbells, rear foot on the bench. Left first."],
+    ["slrdl","Single-leg Romanian deadlift","3 × 10 per leg","20 kg kettlebell. Flat back, hips square. Left first."],
+    ["bridge","Single-leg glute bridge","3 × 12–15 per leg","Foot on the bench. Squeeze 1 second at the top."],
+    ["copen","Copenhagen plank","2 × 20–30 s per side","Top leg on the bench, body in one line."],
+    ["legraise","Lying leg raise on the bench","3 × 12–15","Straight legs, lower slowly, lower back stays down."],
+  ]},
+  {id:"upper-b", tab:"Upper B", when:"Thu", title:"Upper B: pull and arms", ex:[
+    ["chinup","Chin-up or neutral-grip pull-up","4 × max","3 seconds down. Stop 1 rep before failure."],
+    ["csrow","Chest-supported row","4 × 12–15","Chest on the incline bench, both dumbbells. Hold 1 second at the top."],
+    ["flatpress","Flat dumbbell press","3 × 10–12","1½ reps. Skip it the day after a Push session."],
+    ["pike","Pike push-up","3 × 8–12","Feet on the bench, hips high, head towards the floor."],
+    ["pullover","Dumbbell pullover","3 × 12–15","One dumbbell. Slow stretch behind the head, arms slightly bent."],
+    ["facepull","Face pull with the bands","3 × 15–20","Pull to the face, elbows high, hold 1 second."],
+    ["curl","Dumbbell curl","3 × 8–12","Elbows at your sides, no swinging."],
+    ["curl","Hammer curl","3 × 10–12","Thumbs up, 2 seconds down."],
+    ["pushup","Close-grip push-up","3 × max","Hands under the chest, elbows close. Skip it the day after Push."],
+    ["kneeraise","Hanging knee raise","3 × 12–15","On the doorway bar. No swinging. Or lying leg raises."],
+  ]},
+  {id:"lower-b", tab:"Lower B", when:"Fri", title:"Lower B: hinge and single leg", ex:[
+    ["swing","Kettlebell swing","5 × 15","20 kg. The hips throw the bell, the arms only guide it."],
+    ["stepup","Step-up onto the bench","3 × 10 per leg","Both dumbbells. Left first. Lower slowly, don't push off the floor."],
+    ["rdl","Dumbbell Romanian deadlift","3 × 12–15","3 seconds down, flat back, feel the stretch."],
+    ["goblet","Goblet squat, 1½ reps","3 × 10–12","20 kg kettlebell."],
+    ["latlunge","Lateral lunge","2 × 10 per side","Kettlebell at 14 kg. Sit back into the bent leg."],
+    ["legcurl","Hamstring curl on the floor","3 × 8–12","Towel under the heels, hips up, slide the feet out slowly."],
+    ["roller","Ab roller","3 × max","From the knees, as far as you control."],
+    ["sideplank","Side plank","2 × 30–45 s per side","Body in one line, hips up."],
+  ]},
+];
+
+const $ = id => document.getElementById(id);
+let cur = DAYS[0].id;
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+};
+function render(){
+  const d = DAYS.find(x=>x.id===cur) || DAYS[0];
+  const done = store.get("homeblock.done."+d.id);
+  $("tabs").innerHTML = DAYS.map(x=>`<button type="button" role="tab" id="tab-${x.id}" aria-selected="${x.id===d.id}" data-id="${x.id}">${x.tab}<small>${x.when}</small></button>`).join("");
+  $("day-title").textContent = d.title;
+  const count = () => d.ex.filter((_,i)=>store.get("homeblock.done."+d.id)[i]).length;
+  $("day-meta").textContent = `${count()} of ${d.ex.length} done`;
+  $("list").innerHTML = d.ex.map(([k,n,sr,cue],i)=>
+    `<div class="ex${done[i]?" done":""}">${draw(k,n)}<div class="txt"><div class="n"><i>${i+1}</i>${n}</div><div class="sr">${sr}</div><div class="cue">${cue}</div></div>`
+    + `<input type="checkbox" id="chk-${d.id}-${i}" data-i="${i}" aria-label="Done: ${n}"${done[i]?" checked":""}></div>`).join("");
+}
+$("tabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-id]"); if(!b) return;
+  cur = b.dataset.id; store.set("homeblock.tab",{id:cur});
+  if(location.hash.slice(1)!==cur) location.hash = cur; else render();
+  window.scrollTo({top:0});
+});
+$("list").addEventListener("change", e=>{
+  const c = e.target.closest("input[data-i]"); if(!c) return;
+  const k = "homeblock.done."+cur, v = store.get(k); v[c.dataset.i] = c.checked; store.set(k,v); render();
+});
+$("reset").addEventListener("click", ()=>{ store.set("homeblock.done."+cur,{}); render(); });
+function fromHash(){
+  const h = location.hash.slice(1);
+  if(DAYS.some(d=>d.id===h)) cur = h;
+  else { const s = store.get("homeblock.tab").id; if(DAYS.some(d=>d.id===s)) cur = s; }
+  render();
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
+</script>

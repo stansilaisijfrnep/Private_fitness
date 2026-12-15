@@ -52,3 +52,8 @@ https://claude.ai/artifact/4BuXS1xFJ7psogSJDJ7yuq — source `dashboard/set_log.
 Anyone with access saves a session (date, name, workout, bodyweight, per-set load/reps/RIR/comment,
 notes per exercise) to collection `workouts`, doc id `<date>_<name-slug>`. Read it with ArtifactData
 `list` on `workouts` at the start of a session and log new entries into `logs/training/`.
+
+## Home Block (plan viewer)
+https://claude.ai/artifact/59GoNJJcHSff64mSEiFWZB — source `dashboard/home_block.html`, no capabilities.
+The four home sessions from `program/home_block.md` with an inline SVG drawing per exercise. Ticks are
+stored in the browser only. When the plan changes, edit DAYS in the file and republish the same path.
