@@ -15,8 +15,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   display:flex;flex-direction:column;gap:14px}
 h1{font-size:28px;margin:0;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:14px;margin:0}
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tabs button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:9px 4px;background:var(--card);color:var(--fg);cursor:pointer;min-width:0}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.tabs button{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:10px;padding:9px 4px;background:var(--card);color:var(--fg);cursor:pointer;min-width:0}
 .tabs button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
 .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .tabs button[aria-selected="true"] small{color:var(--accent-ink);opacity:.85}
@@ -31,6 +31,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .ex .n{font-weight:600;font-size:16px}
 .ex .n i{font-style:normal;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums;margin-right:6px}
 .ex .sr{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.ex .w{font-weight:600;font-size:14px}
 .ex .cue{color:var(--muted);font-size:13px}
 .ex input{width:24px;height:24px;accent-color:var(--ok)}
 .ex.done{opacity:.55}
@@ -77,6 +78,7 @@ svg .ar{stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none}
       <li>Jumps: land softly and hold the landing. Knee pain means stop all jumps for the day.</li>
       <li>No extra weight on the doorway bar. Check the dumbbell collars before every set.</li>
       <li>Saturday, optional: 30–40 minutes of easy cycling.</li>
+      <li>The dumbbell weight is an estimate from your photo. Read the plates and it gets corrected.</li>
     </ul>
   </div>
 </div>
@@ -141,51 +143,65 @@ function draw(key, label){
     + `</svg>`;
 }
 
+const DBS = "Both dumbbells, fully loaded (about 14–15 kg each)";
+const DB1 = "One dumbbell, fully loaded (about 14–15 kg)";
+const BW = "Bodyweight";
 const DAYS = [
+  {id:"today", tab:"Today", when:"15 Dec", title:"Today: Upper B without the bar", ex:[
+    ["row1","One-arm row","4 × 12–15 per side","Replaces the pull-ups. Knee on the bench, hold 1 second at the top, 3 seconds down.","Kettlebell 20 kg"],
+    ["csrow","Chest-supported row","4 × 12–15","Chest on the incline bench. Hold 1 second at the top.",DBS],
+    ["pullover","Dumbbell pullover","3 × 12–15","Slow stretch behind the head, arms slightly bent.",DB1],
+    ["pike","Pike push-up","3 × 8–12","Feet on the bench, hips high. Skip it if the shoulders are still tired from yesterday.",BW],
+    ["facepull","Face pull with the bands","3 × 15–20","Pull to the face, elbows high, hold 1 second.","Bench bands"],
+    ["curl","Dumbbell curl","3 × 8–12","Elbows at your sides, no swinging.",DBS],
+    ["curl","Hammer curl","3 × 10–12","Thumbs up, 2 seconds down.",DBS],
+    ["legraise","Lying leg raise on the bench","3 × 12–15","Replaces the hanging knee raises. Straight legs, lower slowly.",BW],
+    ["roller","Ab roller from the knees","3 × 8–12","Hips and back in one line. Roll only as far as you control.",BW],
+  ]},
   {id:"upper-a", tab:"Upper A", when:"Mon", title:"Upper A: push", ex:[
-    ["pullup","Pull-up, wide grip","4 × max","3 seconds down. Stop 1 rep before failure."],
-    ["pushdef","Deep push-up","4 × max","Hands on the dumbbell handles, feet on the bench. Chest below the hands."],
-    ["incpress","Incline dumbbell press, 30°","3 × 10–15","3 seconds down, pause at the chest."],
-    ["row1","One-arm row","4 × 10–15 per side","20 kg kettlebell or one heavy dumbbell. Hold 1 second at the top."],
-    ["seatpress","Seated dumbbell shoulder press","3 × 10–15","Back against the bench, no arching."],
-    ["latraise","One-arm lateral raise","3 × 12–15 per side","Kettlebell at 8 kg. Up to shoulder height, 2 seconds down."],
-    ["roller","Ab roller from the knees","3 × 8–12","Hips and back in one line. Roll only as far as you control."],
-    ["situp","Decline sit-up on the bench","2 × 15–20","Feet under the rollers, curl up slowly."],
+    ["pullup","Pull-up, wide grip","4 × max","3 seconds down. Stop 1 rep before failure.",BW],
+    ["pushdef","Deep push-up","4 × max","Hands on the dumbbell handles, feet on the bench. Chest below the hands.",BW],
+    ["incpress","Incline dumbbell press, 30°","3 × 10–15","3 seconds down, pause at the chest.",DBS],
+    ["row1","One-arm row","4 × 10–15 per side","Knee on the bench. Hold 1 second at the top.","Kettlebell 20 kg"],
+    ["seatpress","Seated dumbbell shoulder press","3 × 10–15","Back against the bench, no arching.",DBS],
+    ["latraise","One-arm lateral raise","3 × 12–15 per side","Up to shoulder height, 2 seconds down.","Kettlebell 8 kg"],
+    ["roller","Ab roller from the knees","3 × 8–12","Hips and back in one line. Roll only as far as you control.",BW],
+    ["situp","Decline sit-up on the bench","2 × 15–20","Feet under the rollers, curl up slowly.",BW],
   ]},
   {id:"lower-a", tab:"Lower A", when:"Tue", title:"Lower A: explosive and knee", ex:[
-    ["balance","Wobble board, one leg","2 × 30 s per leg","Left first. Knee slightly bent, pointing over the foot."],
-    ["tib","Tibialis raise at the wall","2 × 20","Back on the wall, heels down, pull the toes up."],
-    ["hop","Pogo hops","3 × 10","Stiff ankles, short ground contact."],
-    ["hop1","Single-leg hop","2 × 5 per leg","Left first. Land softly and hold 2 seconds."],
-    ["hop","Squat jump","4 × 3","Jump, land softly, hold the landing. Full rest between sets."],
-    ["goblet","Goblet squat","4 × 12–15","20 kg kettlebell at the chest. 3 seconds down."],
-    ["split","Bulgarian split squat","3 × 10–12 per leg","Both dumbbells, rear foot on the bench. Left first."],
-    ["slrdl","Single-leg Romanian deadlift","3 × 10 per leg","20 kg kettlebell. Flat back, hips square. Left first."],
-    ["bridge","Single-leg glute bridge","3 × 12–15 per leg","Foot on the bench. Squeeze 1 second at the top."],
-    ["copen","Copenhagen plank","2 × 20–30 s per side","Top leg on the bench, body in one line."],
-    ["legraise","Lying leg raise on the bench","3 × 12–15","Straight legs, lower slowly, lower back stays down."],
+    ["balance","Wobble board, one leg","2 × 30 s per leg","Left first. Knee slightly bent, pointing over the foot.",BW],
+    ["tib","Tibialis raise at the wall","2 × 20","Back on the wall, heels down, pull the toes up.",BW],
+    ["hop","Pogo hops","3 × 10","Stiff ankles, short ground contact.",BW],
+    ["hop1","Single-leg hop","2 × 5 per leg","Left first. Land softly and hold 2 seconds.",BW],
+    ["hop","Squat jump","4 × 3","Jump, land softly, hold the landing. Full rest between sets.",BW],
+    ["goblet","Goblet squat","4 × 12–15","Kettlebell at the chest. 3 seconds down.","Kettlebell 20 kg"],
+    ["split","Bulgarian split squat","3 × 8–12 per leg","Rear foot on the bench. Left first.",DBS],
+    ["slrdl","Single-leg Romanian deadlift","3 × 10 per leg","Flat back, hips square. Left first. Go to 17 kg when 14 is easy.","Kettlebell 14 kg"],
+    ["bridge","Single-leg glute bridge","3 × 12–15 per leg","Foot on the bench. Squeeze 1 second at the top.",BW],
+    ["copen","Copenhagen plank","2 × 20–30 s per side","Top leg on the bench, body in one line.",BW],
+    ["legraise","Lying leg raise on the bench","3 × 12–15","Straight legs, lower slowly, lower back stays down.",BW],
   ]},
   {id:"upper-b", tab:"Upper B", when:"Thu", title:"Upper B: pull and arms", ex:[
-    ["chinup","Chin-up or neutral-grip pull-up","4 × max","3 seconds down. Stop 1 rep before failure."],
-    ["csrow","Chest-supported row","4 × 12–15","Chest on the incline bench, both dumbbells. Hold 1 second at the top."],
-    ["flatpress","Flat dumbbell press","3 × 10–12","1½ reps. Skip it the day after a Push session."],
-    ["pike","Pike push-up","3 × 8–12","Feet on the bench, hips high, head towards the floor."],
-    ["pullover","Dumbbell pullover","3 × 12–15","One dumbbell. Slow stretch behind the head, arms slightly bent."],
-    ["facepull","Face pull with the bands","3 × 15–20","Pull to the face, elbows high, hold 1 second."],
-    ["curl","Dumbbell curl","3 × 8–12","Elbows at your sides, no swinging."],
-    ["curl","Hammer curl","3 × 10–12","Thumbs up, 2 seconds down."],
-    ["pushup","Close-grip push-up","3 × max","Hands under the chest, elbows close. Skip it the day after Push."],
-    ["kneeraise","Hanging knee raise","3 × 12–15","On the doorway bar. No swinging. Or lying leg raises."],
+    ["chinup","Chin-up or neutral-grip pull-up","4 × max","3 seconds down. Stop 1 rep before failure.",BW],
+    ["csrow","Chest-supported row","4 × 12–15","Chest on the incline bench. Hold 1 second at the top.",DBS],
+    ["flatpress","Flat dumbbell press","3 × 10–12","1½ reps. Skip it the day after a Push session.",DBS],
+    ["pike","Pike push-up","3 × 8–12","Feet on the bench, hips high, head towards the floor.",BW],
+    ["pullover","Dumbbell pullover","3 × 12–15","Slow stretch behind the head, arms slightly bent.",DB1],
+    ["facepull","Face pull with the bands","3 × 15–20","Pull to the face, elbows high, hold 1 second.","Bench bands"],
+    ["curl","Dumbbell curl","3 × 8–12","Elbows at your sides, no swinging.",DBS],
+    ["curl","Hammer curl","3 × 10–12","Thumbs up, 2 seconds down.",DBS],
+    ["pushup","Close-grip push-up","3 × max","Hands under the chest, elbows close. Skip it the day after Push.",BW],
+    ["kneeraise","Hanging knee raise","3 × 12–15","On the doorway bar. No swinging. Or lying leg raises.",BW],
   ]},
   {id:"lower-b", tab:"Lower B", when:"Fri", title:"Lower B: hinge and single leg", ex:[
-    ["swing","Kettlebell swing","5 × 15","20 kg. The hips throw the bell, the arms only guide it."],
-    ["stepup","Step-up onto the bench","3 × 10 per leg","Both dumbbells. Left first. Lower slowly, don't push off the floor."],
-    ["rdl","Dumbbell Romanian deadlift","3 × 12–15","3 seconds down, flat back, feel the stretch."],
-    ["goblet","Goblet squat, 1½ reps","3 × 10–12","20 kg kettlebell."],
-    ["latlunge","Lateral lunge","2 × 10 per side","Kettlebell at 14 kg. Sit back into the bent leg."],
-    ["legcurl","Hamstring curl on the floor","3 × 8–12","Towel under the heels, hips up, slide the feet out slowly."],
-    ["roller","Ab roller","3 × max","From the knees, as far as you control."],
-    ["sideplank","Side plank","2 × 30–45 s per side","Body in one line, hips up."],
+    ["swing","Kettlebell swing","5 × 15","The hips throw the bell, the arms only guide it.","Kettlebell 20 kg"],
+    ["stepup","Step-up onto the bench","3 × 10 per leg","Left first. Lower slowly, don't push off the floor.",DBS],
+    ["rdl","Dumbbell Romanian deadlift","3 × 12–15","3 seconds down, flat back, feel the stretch.",DBS],
+    ["goblet","Goblet squat, 1½ reps","3 × 10–12","Kettlebell at the chest.","Kettlebell 20 kg"],
+    ["latlunge","Lateral lunge","2 × 10 per side","Sit back into the bent leg.","Kettlebell 14 kg"],
+    ["legcurl","Hamstring curl on the floor","3 × 8–12","Towel under the heels, hips up, slide the feet out slowly.",BW],
+    ["roller","Ab roller","3 × max","From the knees, as far as you control.",BW],
+    ["sideplank","Side plank","2 × 30–45 s per side","Body in one line, hips up.",BW],
   ]},
 ];
 
@@ -202,8 +218,8 @@ function render(){
   $("day-title").textContent = d.title;
   const count = () => d.ex.filter((_,i)=>store.get("homeblock.done."+d.id)[i]).length;
   $("day-meta").textContent = `${count()} of ${d.ex.length} done`;
-  $("list").innerHTML = d.ex.map(([k,n,sr,cue],i)=>
-    `<div class="ex${done[i]?" done":""}">${draw(k,n)}<div class="txt"><div class="n"><i>${i+1}</i>${n}</div><div class="sr">${sr}</div><div class="cue">${cue}</div></div>`
+  $("list").innerHTML = d.ex.map(([k,n,sr,cue,w],i)=>
+    `<div class="ex${done[i]?" done":""}">${draw(k,n)}<div class="txt"><div class="n"><i>${i+1}</i>${n}</div><div class="sr">${sr}</div><div class="w">${w}</div><div class="cue">${cue}</div></div>`
     + `<input type="checkbox" id="chk-${d.id}-${i}" data-i="${i}" aria-label="Done: ${n}"${done[i]?" checked":""}></div>`).join("");
 }
 $("tabs").addEventListener("click", e=>{
@@ -220,7 +236,7 @@ $("reset").addEventListener("click", ()=>{ store.set("homeblock.done."+cur,{}); 
 function fromHash(){
   const h = location.hash.slice(1);
   if(DAYS.some(d=>d.id===h)) cur = h;
-  else { const s = store.get("homeblock.tab").id; if(DAYS.some(d=>d.id===s)) cur = s; }
+  else cur = DAYS[0].id;
   render();
 }
 window.addEventListener("hashchange", fromHash);
