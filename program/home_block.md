@@ -6,7 +6,9 @@ Asked for on 15 Dec: training at home for the next weeks. Equipment confirmed fr
 - 1 fixed cast-iron dumbbell, light vinyl dumbbells (~2-3 kg)
 - Flybird adjustable bench (incline / flat / decline, leg roller, band attachments with handles)
 - **Doorway pull-up bar** (multi-grip, hooks on the door frame): pull-ups are back in
-- Ab roller, mat, balance board (wobble board), spin bike Loads below are set from his gym numbers and get
+- Ab roller, mat, balance board (wobble board), spin bike
+
+Loads below are set from his gym numbers and get
 replaced by real ones after the first session of each day.
 
 Rules carried over: left leg first on single-leg work, right matches the left. Jumps first and fresh,
